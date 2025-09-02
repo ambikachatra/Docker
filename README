@@ -1,0 +1,53 @@
+My Favorite Things - Node.js & Docker App
+This is a single-page web application built with Node.js and Express that displays a list of my favorite things. It's containerized using Docker for easy deployment and scalability.
+
+Prerequisites
+Docker installed on your machine.
+
+Node.js and npm (optional, for local development).
+
+How to Run with Docker
+Follow these steps to build the Docker image and run the application in a container.
+
+1. Build the Docker Image
+Open your terminal in the project's root directory (where the Dockerfile is located) and run the following command. This will build the image and tag it as my-fav-things.
+
+docker build -t my-fav-things .
+
+2. Run the Docker Container
+Once the image is built successfully, you can run it as a container with this command. This command maps port 4000 on your host machine to port 3000 inside the container.
+
+docker run -p 4000:3000 --name my-app-instance -d my-fav-things
+
+-p 4000:3000: Maps port 4000 (host) to 3000 (container).
+
+--name my-app-instance: Assigns a memorable name to your running container.
+
+-d: Runs the container in detached mode (in the background).
+
+3. Access the Application
+Your application is now running! You can access it by opening your web browser or using a tool like curl:
+
+Webpage: http://localhost:4000/
+
+API Endpoint: http://localhost:4000/api/favorites
+
+Health Check: http://localhost:4000/health
+
+Managing the Container
+To see running containers: docker ps
+
+To see logs: docker logs my-app-instance
+
+To stop the container: docker stop my-app-instance
+
+To remove the container: docker rm my-app-instance
+
+Local Development (Without Docker)
+If you want to run the app locally without Docker:
+
+Install dependencies: npm install
+
+Start the server: npm start
+
+The app will be available at http://localhost:3000.

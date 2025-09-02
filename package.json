@@ -1,0 +1,14 @@
+{
+  "name": "my-fav-things-app",
+  "version": "1.0.0",
+  "description": "A simple Node.js app to list my favorite things.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "author": "Your Name",
+  "license": "ISC"
+}
